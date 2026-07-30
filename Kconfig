@@ -2244,6 +2244,34 @@ config LV_LINUX_FBDEV_MMAP
 	default y
 
 endif #LV_USE_LINUX_FBDEV
+
+config LV_USE_LINUX_FBINK
+	bool "Use FBInk eInk framebuffer device"
+	default n
+	help
+		Driver for eInk Linux framebuffers via FBInk.
+
+if LV_USE_LINUX_FBINK
+
+config LV_LINUX_FBINK_BUFFER_SIZE
+	int "Partial draw-buffer height (rows)"
+	default 60
+
+config LV_LINUX_FBINK_WAVEFORM
+	int "FBInk waveform mode"
+	default 0
+	help
+		FBInk waveform value. 0 adaptively selects DU for tiny bilevel
+		changes, GC16_FAST for partial UI updates, and GC16 for large redraws.
+
+config LV_LINUX_FBINK_REFRESH_PERIOD
+	int "Minimum display refresh period (milliseconds)"
+	default 120
+	help
+		Coalesces rapid UI changes before submitting them to the EPD.
+
+endif #LV_USE_LINUX_FBINK
+
 config LV_USE_FT81X
 	bool "Use ft81x EVE driver"
 	default n

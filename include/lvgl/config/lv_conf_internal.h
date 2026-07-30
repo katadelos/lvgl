@@ -3060,6 +3060,38 @@
     #endif
 #endif
 
+#ifndef LV_USE_LINUX_FBINK
+    #ifdef CONFIG_LV_USE_LINUX_FBINK
+        #define LV_USE_LINUX_FBINK CONFIG_LV_USE_LINUX_FBINK
+    #else
+        #define LV_USE_LINUX_FBINK 0
+    #endif
+#endif
+
+#ifndef LV_LINUX_FBINK_BUFFER_SIZE
+    #ifdef CONFIG_LV_LINUX_FBINK_BUFFER_SIZE
+        #define LV_LINUX_FBINK_BUFFER_SIZE CONFIG_LV_LINUX_FBINK_BUFFER_SIZE
+    #else
+        #define LV_LINUX_FBINK_BUFFER_SIZE 60
+    #endif
+#endif
+
+#ifndef LV_LINUX_FBINK_WAVEFORM
+    #ifdef CONFIG_LV_LINUX_FBINK_WAVEFORM
+        #define LV_LINUX_FBINK_WAVEFORM CONFIG_LV_LINUX_FBINK_WAVEFORM
+    #else
+        #define LV_LINUX_FBINK_WAVEFORM 0
+    #endif
+#endif
+
+#ifndef LV_LINUX_FBINK_REFRESH_PERIOD
+    #ifdef CONFIG_LV_LINUX_FBINK_REFRESH_PERIOD
+        #define LV_LINUX_FBINK_REFRESH_PERIOD CONFIG_LV_LINUX_FBINK_REFRESH_PERIOD
+    #else
+        #define LV_LINUX_FBINK_REFRESH_PERIOD 120
+    #endif
+#endif
+
 #ifndef LV_USE_FT81X
     #ifdef CONFIG_LV_USE_FT81X
         #define LV_USE_FT81X CONFIG_LV_USE_FT81X

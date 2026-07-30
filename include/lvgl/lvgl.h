@@ -75,6 +75,7 @@
 #include "drivers/display/lv_draw_eve_display_defines.h"
 #include "drivers/display/lv_draw_eve_target.h"
 #include "drivers/display/lv_linux_fbdev.h"
+#include "drivers/display/lv_linux_fbink.h"
 #include "drivers/display/lv_ft81x.h"
 #include "drivers/display/lv_ili9341.h"
 #include "drivers/display/lv_lcd_generic_mipi.h"

@@ -1501,6 +1501,21 @@
 
 #endif /*LV_USE_LINUX_FBDEV*/
 
+/** Use FBInk to render to an eInk Linux framebuffer */
+#define LV_USE_LINUX_FBINK 0
+
+#if LV_USE_LINUX_FBINK
+/** Partial draw-buffer height, in rows */
+#define LV_LINUX_FBINK_BUFFER_SIZE 60
+
+/** FBInk waveform mode. 0 adaptively selects DU, GC16_FAST, or GC16. */
+#define LV_LINUX_FBINK_WAVEFORM 0
+
+/** Minimum interval between rendered frames, in milliseconds */
+#define LV_LINUX_FBINK_REFRESH_PERIOD 120
+
+#endif /*LV_USE_LINUX_FBINK*/
+
 /** Use ft81x EVE driver */
 #define LV_USE_FT81X 0
 
