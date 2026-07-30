@@ -241,8 +241,8 @@ static void _evdev_read(lv_indev_t * indev, lv_indev_data_t * data)
                 }
             }
         }
-#if LV_USE_GESTURE_RECOGNITION
         else if(in.type == EV_SYN && in.code == SYN_REPORT) {
+#if LV_USE_GESTURE_RECOGNITION
             /* Handle gesture recognition at sync event */
             if(dsc->touch_count > 0 && dsc->touch_data_changed) {
                 LV_LOG_TRACE("=== SYN_REPORT: touch_count=%d ===", dsc->touch_count);
@@ -295,8 +295,13 @@ static void _evdev_read(lv_indev_t * indev, lv_indev_data_t * data)
 
                 dsc->touch_data_changed = false;
             }
-        }
 #endif
+            /* Return exactly one kernel input frame per read.  Draining multiple
+             * frames here can collapse a quick press and release into a single
+             * RELEASED sample before LVGL ever sees the PRESSED state. */
+            data->continue_reading = true;
+            break;
+        }
     }
 
     if(!dsc->deleting && br == -1 && errno != EAGAIN) {
@@ -540,14 +545,16 @@ lv_indev_t * lv_evdev_create_fd(lv_indev_type_t indev_type, int fd)
 
     if(indev_type == LV_INDEV_TYPE_POINTER) {
         struct input_absinfo absinfo;
-        if(ioctl(dsc->fd, EVIOCGABS(ABS_X), &absinfo) == 0) {
+        if(ioctl(dsc->fd, EVIOCGABS(ABS_X), &absinfo) == 0 ||
+           ioctl(dsc->fd, EVIOCGABS(ABS_MT_POSITION_X), &absinfo) == 0) {
             dsc->min_x = absinfo.minimum;
             dsc->max_x = absinfo.maximum;
         }
         else {
             LV_LOG_INFO("ioctl EVIOCGABS(ABS_X) failed: %s", strerror(errno));
         }
-        if(ioctl(dsc->fd, EVIOCGABS(ABS_Y), &absinfo) == 0) {
+        if(ioctl(dsc->fd, EVIOCGABS(ABS_Y), &absinfo) == 0 ||
+           ioctl(dsc->fd, EVIOCGABS(ABS_MT_POSITION_Y), &absinfo) == 0) {
             dsc->min_y = absinfo.minimum;
             dsc->max_y = absinfo.maximum;
         }
@@ -658,6 +665,19 @@ void lv_evdev_set_calibration(lv_indev_t * indev, int min_x, int min_y, int max_
     dsc->min_y = min_y;
     dsc->max_x = max_x;
     dsc->max_y = max_y;
+}
+
+lv_result_t lv_evdev_set_grab(lv_indev_t * indev, bool grab)
+{
+    lv_evdev_t * dsc = lv_indev_get_driver_data(indev);
+    LV_ASSERT_NULL(dsc);
+
+    if(ioctl(dsc->fd, EVIOCGRAB, grab ? 1 : 0) < 0) {
+        LV_LOG_ERROR("ioctl EVIOCGRAB failed: %s", strerror(errno));
+        return LV_RESULT_INVALID;
+    }
+
+    return LV_RESULT_OK;
 }
 
 bool lv_evdev_is_raw_key(lv_event_t * e)

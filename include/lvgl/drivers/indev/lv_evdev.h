@@ -92,6 +92,14 @@ void lv_evdev_set_swap_axes(lv_indev_t * indev, bool swap_axes);
 void lv_evdev_set_calibration(lv_indev_t * indev, int min_x, int min_y, int max_x, int max_y);
 
 /**
+ * Exclusively grab or release an evdev input device with EVIOCGRAB.
+ * @param indev evdev input device
+ * @param grab true to prevent other processes from receiving its events
+ * @return LV_RESULT_OK on success, LV_RESULT_INVALID on ioctl failure
+ */
+lv_result_t lv_evdev_set_grab(lv_indev_t * indev, bool grab);
+
+/**
  * Returns the status indicating whether an LV_KEY could not be processed.
  * @param e         pointer to an event
  * @return true     if it is a raw key
